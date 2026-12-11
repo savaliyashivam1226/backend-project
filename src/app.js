@@ -3,13 +3,19 @@ import cookieParser  from  "cookie-parser";
 import cors from "cors";
 const app=express();
 
-app.use(cors(
-    origin=process.env.CORS_ORIGIN,
-    credentials=true
-))
+// app.use(cors(
+//     origin=process.env.CORS_ORIGIN,
+//     credentials=true
+// ))
+app.use(cors());
 
 app.use(express.json({limit:"20kb"}));
 app.use(express.urlencoded({extended:true,limit:"20kb"}));
 app.use(express.static("pblic"));
 app.use(cookieParser());
-export default app;
+
+import userRouter from "./routes/users.routes.js"
+
+app.use("/api/v1/user",userRouter);
+
+export {app};
