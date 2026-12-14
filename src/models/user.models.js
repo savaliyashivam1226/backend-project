@@ -6,7 +6,7 @@ import jwt from "jsonwebtoken";
 const userschema=new Schema({
     username:
     {
-        type:Stirng,
+        type:String,
         required:true,
         unique:true,
         lowercase:true,
@@ -15,7 +15,7 @@ const userschema=new Schema({
     },
     email:
     {
-        type:Stirng,
+        type:String,
         required:true,
         unique:true,
         lowercase:true,
@@ -23,7 +23,7 @@ const userschema=new Schema({
     },
     fullname:
     {
-        type:Stirng,
+        type:String,
         required:true,
         lowercase:true,
         trim:true,
@@ -47,7 +47,7 @@ const userschema=new Schema({
         type:String,
         required:[true,"passwordis required"]
     },
-    refreshtoken:{
+    refreshToken:{
         type:String,
     },
 },
@@ -57,19 +57,18 @@ const userschema=new Schema({
 
 )
 
-userSchema.pre("save", async function (next) {
-    if (!this.isModified("password")) return next();
+userschema.pre("save", async function () {
+    if (!this.isModified("password")) return;
 
     this.password = await bcrypt.hash(this.password, 10);
-    next();
 });
 
 
-userSchema.methods.isPasswordCorrect= async function (password){
+userschema.methods.isPasswordCorrect= async function (password){
     return await bcrypt.compare(password,this.password);
 }
 
-userSchema.methods.generateAccessToken = function () {
+userschema.methods.generateAccessToken = function () {
     return jwt.sign(
         {
             _id: this._id,
@@ -84,7 +83,7 @@ userSchema.methods.generateAccessToken = function () {
     );
 }
 
-userSchema.methods.generateRefreshToken = function () {
+userschema.methods.generateRefreshToken = function () {
     return jwt.sign(
         {
             _id: this._id

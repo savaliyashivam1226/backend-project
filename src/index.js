@@ -4,6 +4,8 @@ import dotenv from "dotenv";
 
 import {app} from "./app.js"
 dotenv.config();
+
+
 connectDB()
 .then(()=>
 {
@@ -11,6 +13,7 @@ connectDB()
     {
         console.log(`Server is runing at port ${process.env.PROT||8000}`);
     })
+
 })
 .catch(err=>
 {
